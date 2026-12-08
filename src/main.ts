@@ -171,7 +171,7 @@ function render(): void {
   footer.insertAdjacentHTML(
     "beforeend",
     `<div id="about" popover>
-      <p><a class="about-text" href="https://github.com/ukslim/advent-2026">This was 100% vibe-coded in December 2026 using Claude Opus 5.5, primarily to see what it could do.</a></p>
+      <p>This was 100% vibe-coded in December 2026 using Claude Opus 5.5, primarily to see what it could do. <a href="https://github.com/ukslim/advent-2026">[source on GitHub]</a></p>
       <p><a href="/">john.hartnup.uk</a></p>
     </div>`,
   );
