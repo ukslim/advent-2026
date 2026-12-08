@@ -8,6 +8,7 @@ import "./style.css";
 import { treats } from "./content";
 import { boardBackground, defsMarkup, doorFront, frontMarkup, picture } from "./art";
 import { sceneDefsMarkup } from "./scenes";
+import { seasonOf } from "./season";
 
 const STORAGE_KEY = "advent-opened-v1";
 const DAYS = 24;
@@ -24,17 +25,27 @@ function currentDay(): number {
   return now.getMonth() === 11 ? now.getDate() : DAYS + 1;
 }
 
+interface Saved {
+  season: number;
+  days: number[];
+}
+
 function loadOpened(): Set<number> {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    return new Set(raw ? (JSON.parse(raw) as number[]) : []);
+    if (!raw) return new Set();
+    const parsed = JSON.parse(raw) as Saved | number[];
+    // Before seasons were recorded, a plain list was saved; that was Advent 2026.
+    const saved: Saved = Array.isArray(parsed) ? { season: 2026, days: parsed } : parsed;
+    return saved.season === seasonOf(new Date()) ? new Set(saved.days) : new Set();
   } catch {
     return new Set();
   }
 }
 
 function saveOpened(opened: Set<number>): void {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify([...opened]));
+  const saved: Saved = { season: seasonOf(new Date()), days: [...opened] };
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
 }
 
 /** Fixed shuffle so door positions look random but are stable. */
