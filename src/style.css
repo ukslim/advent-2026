@@ -1,0 +1,167 @@
+:root {
+  --bg: #0f2a1d;
+  --bg2: #07160f;
+  --door: #b3202f;
+  --door-hi: #d63447;
+  --gold: #f2c76e;
+  --paper: #fff8e7;
+  --ink: #2b1a10;
+  --display: "Cinzel Decorative", "Cinzel", "Trajan Pro", Georgia, serif;
+  --caps: "Cinzel", "Trajan Pro", Georgia, serif;
+  --text: "EB Garamond", Garamond, "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--text);
+  font-size: 1.125rem;
+  font-variant-numeric: oldstyle-nums proportional-nums;
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  color: var(--paper);
+  background: radial-gradient(circle at top, var(--bg), var(--bg2));
+}
+main { max-width: 960px; margin: 0 auto; padding: 2rem 1rem 3rem; text-align: center; }
+h1 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(2.1rem, 7vw, 3.9rem);
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+  color: var(--gold);
+  text-shadow: 0 1px 0 #6b4a12, 0 3px 14px rgb(0 0 0 / 0.55);
+  text-wrap: balance;
+}
+.subtitle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9em;
+  margin: 0.5rem 0 1.8rem;
+  font-style: italic;
+  font-size: clamp(1.05rem, 2.4vw, 1.3rem);
+  color: rgb(255 248 231 / 0.88);
+}
+.subtitle::before, .subtitle::after {
+  content: "";
+  width: clamp(2rem, 10vw, 5rem);
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold));
+}
+.subtitle::after { background: linear-gradient(to left, transparent, var(--gold)); }
+
+.board {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  border: 6px solid #111;
+  border-radius: 6px;
+  box-shadow: 0 0 0 3px var(--gold), 0 12px 30px rgb(0 0 0 / 0.6);
+  overflow: hidden;
+  background: #0b0b0f;
+}
+.bg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.grid {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+}
+.door {
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  perspective: 700px;
+  font: inherit;
+  color: inherit;
+}
+.behind, .flap { position: absolute; inset: 8%; display: block; }
+.behind svg, .flap svg { display: block; width: 100%; height: 100%; }
+.behind { background: #000; }
+.flap {
+  transform-origin: left center;
+  transition: transform 0.9s cubic-bezier(0.3, 0.7, 0.2, 1);
+  backface-visibility: hidden;
+}
+.door:hover:not(.locked):not(.open) .flap { transform: rotateY(-14deg); }
+.door.open .flap { transform: rotateY(-112deg); pointer-events: none; }
+.door:focus-visible { outline: 3px solid var(--gold); outline-offset: -2px; z-index: 1; }
+.door.locked { cursor: not-allowed; }
+/* A closed door is a transparent window onto the animated scene behind the board.
+   It only paints its own still copy of the scene while it moves. */
+.door .flap .art, .door .behind { visibility: hidden; transition: visibility 0s 0.9s; }
+.door:not(.locked):hover .flap .art, .door:not(.locked):hover .behind,
+.door.open .flap .art, .door.open .behind,
+.door.shake .flap .art { visibility: visible; transition-delay: 0s; }
+.door:not(.locked) .tint { display: none; }
+.shake .flap { animation: shake 0.35s; }
+@keyframes shake {
+  25% { transform: translateX(-3px) rotate(-1.5deg); }
+  75% { transform: translateX(3px) rotate(1.5deg); }
+}
+
+dialog {
+  border: 3px solid var(--gold);
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--ink);
+  max-width: min(420px, 90vw);
+  padding: 1.6rem 2rem 1.4rem;
+  text-align: center;
+  font-family: var(--text);
+}
+dialog::backdrop { background: rgb(0 0 0 / 0.65); }
+dialog[open] { animation: pop 0.25s ease-out; }
+@keyframes pop { from { transform: scale(0.85); opacity: 0; } }
+.treat-day {
+  margin: 0;
+  font-family: var(--caps);
+  font-weight: 700;
+  font-size: 0.82rem;
+  letter-spacing: 0.18em;
+  font-variant-numeric: lining-nums;
+  color: var(--door);
+}
+.treat-pic { width: 220px; max-width: 70vw; margin: 0.6rem auto; border: 3px solid #111; border-radius: 6px; overflow: hidden; }
+.treat-pic svg { display: block; width: 100%; height: auto; }
+.treat-title {
+  margin: 0.2rem 0 0.4rem;
+  font-family: var(--text);
+  font-weight: 600;
+  font-size: 1.7rem;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.treat-text {
+  margin: 0 auto;
+  max-width: 30ch;
+  font-size: 1.15rem;
+  line-height: 1.45;
+  text-wrap: pretty;
+  hanging-punctuation: first;
+}
+.close {
+  margin-top: 0.8rem; padding: 0.5rem 1.4rem; border: 0; border-radius: 999px;
+  background: var(--door); color: var(--paper); cursor: pointer;
+  font-family: var(--caps); font-weight: 600; font-size: 0.85rem; letter-spacing: 0.14em;
+}
+.close:hover { background: var(--door-hi); }
+
+.reset {
+  margin-top: 2rem; background: none; border: 0; color: var(--paper);
+  opacity: 0.55; cursor: pointer;
+  font-family: var(--text); font-style: italic; font-size: 1rem;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em;
+}
+.reset:hover { opacity: 0.9; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
