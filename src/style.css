@@ -154,13 +154,52 @@ dialog[open] { animation: pop 0.25s ease-out; }
 }
 .close:hover { background: var(--door-hi); }
 
-.reset {
-  margin-top: 2rem; background: none; border: 0; color: var(--paper);
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 0.3rem 0.7rem;
+  margin-top: 2rem;
+}
+.foot-link {
+  padding: 0; background: none; border: 0; color: var(--paper);
   opacity: 0.55; cursor: pointer;
   font-family: var(--text); font-style: italic; font-size: 1rem;
   text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em;
 }
-.reset:hover { opacity: 0.9; }
+.foot-link:hover, .foot-link:focus-visible { opacity: 0.9; }
+.foot-link + .foot-link::before {
+  content: "\00b7";
+  display: inline-block;
+  margin-right: 0.7rem;
+  text-decoration: none;
+  opacity: 0.8;
+}
+
+#about {
+  max-width: min(24rem, 88vw);
+  padding: 1rem 1.4rem;
+  border: 2px solid var(--gold);
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--text);
+  font-size: 1.1rem;
+  line-height: 1.45;
+  text-align: center;
+  text-wrap: pretty;
+  box-shadow: 0 12px 30px rgb(0 0 0 / 0.5);
+}
+#about::backdrop { background: rgb(0 0 0 / 0.35); }
+#about p { margin: 0.3rem 0; }
+#about a { color: var(--door); font-style: italic; }
+#about a.about-text {
+  color: inherit; font-style: normal;
+  text-decoration: underline; text-decoration-color: rgb(43 26 16 / 0.35);
+  text-decoration-thickness: 1px; text-underline-offset: 0.18em;
+}
+#about a.about-text:hover { text-decoration-color: var(--door); }
 
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }

@@ -140,7 +140,7 @@ function render(): void {
     if (e.target === dialog) dialog.close();
   });
 
-  const reset = el("button", "reset", "Close all doors");
+  const reset = el("button", "foot-link", "Close all doors");
   reset.type = "button";
   reset.addEventListener("click", () => {
     opened.clear();
@@ -150,7 +150,22 @@ function render(): void {
     });
   });
 
-  app.replaceChildren(header, board, dialog, reset);
+  const about = el("button", "foot-link", "About");
+  about.type = "button";
+  about.setAttribute("popovertarget", "about");
+  const home = el("a", "foot-link", "john.hartnup.uk");
+  home.setAttribute("href", "/");
+  const footer = el("footer", "foot");
+  footer.append(reset, about, home);
+  footer.insertAdjacentHTML(
+    "beforeend",
+    `<div id="about" popover>
+      <p><a class="about-text" href="https://github.com/ukslim/advent-2026">This was 100% vibe-coded in December 2026 using Claude Opus 5.5, primarily to see what it could do.</a></p>
+      <p><a href="/">john.hartnup.uk</a></p>
+    </div>`,
+  );
+
+  app.replaceChildren(header, board, dialog, footer);
 }
 
 document.body.insertAdjacentHTML("afterbegin", defsMarkup + sceneDefsMarkup + frontMarkup);
