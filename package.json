@@ -1,17 +1,15 @@
 {
   "name": "advent-calendar",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "A browser advent calendar with hand-drawn SVG art. 100% vibe coded.",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "vite",
     "build": "tsc && vite build",
     "preview": "vite preview"
   },
   "keywords": [],
   "author": "",
-  "license": "ISC",
+  "license": "Unlicense",
   "type": "module",
   "devDependencies": {
     "typescript": "^7.0.2",
@@ -21,5 +19,6 @@
     "@fontsource/cinzel": "^5.3.1",
     "@fontsource/cinzel-decorative": "^5.3.1",
     "@fontsource/eb-garamond": "^5.3.1"
-  }
+  },
+  "private": true
 }
