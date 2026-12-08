@@ -15,7 +15,8 @@ All the artwork is SVG built from TypeScript. There are no image files, and no p
 - Every so often a gust of wind swirls the snow and bends the chimney smoke.
 - Each of the 24 pictures behind the doors is animated too.
 - If your system asks for reduced motion, the animations are paused.
-- Fonts (Cinzel Decorative, Cinzel and EB Garamond) are bundled, so the page makes no outside requests.
+- Fonts (Cinzel Decorative, Cinzel and EB Garamond) are bundled with the site.
+- The published site counts visits with [GoatCounter](https://www.goatcounter.com/), which uses no cookies. It also records events for doors opened, reopened or tried while locked, "Close all doors", and opening About. Nothing is counted in development, and no events are sent when `?day=N` is used.
 
 ## Running it
 

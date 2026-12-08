@@ -9,6 +9,7 @@ import { treats } from "./content";
 import { boardBackground, defsMarkup, doorFront, frontMarkup, picture } from "./art";
 import { sceneDefsMarkup } from "./scenes";
 import { seasonOf } from "./season";
+import { track } from "./analytics";
 
 const STORAGE_KEY = "advent-opened-v1";
 const DAYS = 24;
@@ -110,8 +111,11 @@ function onDoorClick(door: HTMLButtonElement, day: number): void {
     door.classList.remove("shake");
     void door.offsetWidth; // restart animation
     door.classList.add("shake");
+    track(`door-${day}-locked`, `tried locked door ${day}`);
     return;
   }
+  if (opened.has(day)) track(`door-${day}-again`, `reopened door ${day}`);
+  else track(`door-${day}`, `opened door ${day}`);
   opened.add(day);
   saveOpened(opened);
   refreshDoor(door, day);
@@ -154,6 +158,7 @@ function render(): void {
   const reset = el("button", "foot-link", "Close all doors");
   reset.type = "button";
   reset.addEventListener("click", () => {
+    track("close-all-doors", "closed all doors");
     opened.clear();
     saveOpened(opened);
     grid.querySelectorAll<HTMLButtonElement>(".door").forEach((d) => {
@@ -175,6 +180,10 @@ function render(): void {
       <p><a href="/">john.hartnup.uk</a></p>
     </div>`,
   );
+
+  footer.querySelector("#about")!.addEventListener("toggle", (e) => {
+    if ((e as ToggleEvent).newState === "open") track("about", "opened About");
+  });
 
   app.replaceChildren(header, board, dialog, footer);
 }
